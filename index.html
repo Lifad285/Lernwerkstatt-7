@@ -153,7 +153,6 @@ const videoCatalog={
 'Bruch → Dezimalbruch':['Bruch in Kommazahl umwandeln','jimlv04pCPg'],
 'Dezimalbruch → Bruch: Nenner finden':['Kommazahl in Bruch umwandeln','9x21-I_JEsk'],
 'Dezimalbruch → Bruch: Kürzen':['Brüche erweitern und kürzen','j0nGj6N2bxk'],
-'p – Prozentsatz':['Prozentrechnung: Formeldreieck','amSw62SFKDI'],
 'Prozentwert P berechnen':['Prozentwert berechnen (mit Formel)','cMvTcS3vCOA'],
 'Prozentsatz p berechnen':['Prozentsatz berechnen – Schritt für Schritt','YdBcJa8-81s'],
 'Grundwert G berechnen':['Grundwert berechnen (mit Formel)','gtEAmp8-K-8']
@@ -182,8 +181,6 @@ percent:[
 function externalLink(url,label){let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';a.textContent=label;return a}
 function clearVideo(){let slot=$('videoSlot');slot.replaceChildren();slot.hidden=true}
 function renderLessonVideos(){clearVideo();let slot=$('videoSlot');$('videoLessonTitle').textContent=chapters[topic].title;
-let official=topic==='convert'?'https://www.lehrer-schmidt.de/mathematik/bruchrechnung/':'https://www.lehrer-schmidt.de/mathematik/prozent-und-zinsrechnung/';
-let officialCard=document.createElement('div');officialCard.className='resource';let title=document.createElement('h3');title.textContent='Lehrerschmidt – passende Videos zum Thema';let p=document.createElement('p');p.textContent='Hier findest du die Videos auf der offiziellen Seite.';officialCard.append(title,p,externalLink(official,'Lehrerschmidt öffnen ↗'));slot.append(officialCard);
 let seen=new Set();for(let c of chapters[topic].cards){let entry=videoCatalog[c.title];if(!entry||seen.has(entry[1]))continue;seen.add(entry[1]);let [title,id]=entry;
 let item=document.createElement('div');item.className='resource';let h=document.createElement('h3');h.textContent=title;item.append(h,externalLink('https://www.youtube.com/watch?v='+id,'Video ansehen (YouTube) ↗'));slot.append(item);}
 let note=document.createElement('p');note.className='muted';note.textContent='Externe Links öffnen sich in einem neuen Tab. Nutze nur die von deiner Lehrkraft freigegebenen Angebote.';slot.append(note);slot.hidden=false;}
