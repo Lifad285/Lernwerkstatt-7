@@ -73,6 +73,8 @@ header{background:#46634e;color:#ffffff;border-bottom:1px solid #46634e}header p
 #quizEditor.expanded{min-height:calc(440px * var(--paper-scale))}
 #inkSheet{height:calc(240px * var(--paper-scale))}
 #inkSheet.expanded{height:calc(440px * var(--paper-scale))}
+
+.decimalPlaceTable{width:100%;border-collapse:collapse;font-size:clamp(.85rem,2.4vw,1.1rem);font-weight:500;line-height:1.55}.decimalPlaceTable th,.decimalPlaceTable td{border-bottom:1px solid #dce4da;padding:10px 6px;text-align:center}.decimalPlaceTable th{background:#e4ece0;color:#304638;font-weight:650;overflow-wrap:anywhere}.decimalPlaceTable td:first-child{font-weight:700}.decimalPlaceInstruction{font-size:1rem;text-align:left;font-weight:400;margin:16px 0 10px}
 </style></head><body><header><h1>Lernwerkstatt</h1><p>Selbstständig üben · Schritt für Schritt</p></header><main><nav id="breadcrumb" class="breadcrumb" aria-label="Navigationspfad"></nav>
 <section id="home"><button type="button" class="currentTopicButton" id="currentTopicButton"><span><strong>Zum aktuellen Thema</strong><small id="currentTopicSubtitle"></small></span><span class="currentTopicArrow" aria-hidden="true">›</span></button><h2>Wähle deine Jahrgangsstufe</h2><button class="navtile" data-view="subjects"><strong>7. Klasse</strong><small>Zu den Fächern →</small></button></section>
 <section id="subjects" hidden><button class="navback" data-view="home">← Jahrgangsstufen</button><h2>7. Klasse</h2><p class="muted">Wähle ein Fach.</p><button class="navtile" data-view="mathTopics"><strong>Mathematik</strong><small>Zu den Themen →</small></button></section>
@@ -130,8 +132,8 @@ card(['t'],'Bruch → Prozent: Erst kürzen','Manchmal ist der Nenner erst nach 
 card(['t'],'Vom Hundertstelbruch zum gekürzten Bruch','Schreibe zuerst als Hundertstelbruch. Kürze dann Zähler und Nenner durch dieselbe Zahl.',F(75,100)+' = '+F(3,4)+trioExample('3/4','0,75','75 %'),'75 und 100 lassen sich beide durch 25 teilen.'),
 card(['t'],'Von der Dezimalzahl zum Bruch','Die Dezimalzahl 0,3 bedeutet drei Zehntel. Du kannst sie auch als 30 Hundertstel schreiben. Erweitere den Bruch mit 10 auf den Nenner 100.','0,3 = 0,30<br>'+F(3,10)+' = '+F('3 · 10','10 · 10')+' = '+F(30,100)+trioExample('3/10','0,3','30 %'),'Eine Null am Ende der Nachkommastellen verändert den Wert der Dezimalzahl nicht.'),
 card(['k'],'Bruch → Dezimalbruch','Du kannst jeden Bruch durch schriftliches Dividieren in eine Dezimalzahl umwandeln. Teile dazu den Zähler durch den Nenner. Dieser Rechenweg funktioniert immer, auch wenn du den Bruch nicht auf den Nenner 100 erweitern kannst. Geht die Division auf, musst du nicht runden.','1 : 8 = 0,125'+trioExample('1/8','0,125','12,5 %'),'Multipliziere die Dezimalzahl mit 100, um die Prozentzahl zu erhalten.'),
-card(['k'],'Bruch → Prozent: Teilen und runden','Teile Zähler durch Nenner. Geht die Division immer weiter, runde die Dezimalzahl hier auf zwei Nachkommastellen. Die Prozentzahl berechnest du aus dieser gerundeten Zahl.',F(3,7)+' = 3 : 7 = 0,428571… ≈ 0,43'+trioExample('3/7','≈ 0,43','≈ 43 %'),'Die beiden letzten Angaben sind Näherungswerte.'),
-card(['k'],'Dezimalbruch → Bruch: Nenner finden','Bei einer Nachkommastelle schreibst du Zehntel, bei zwei Hundertstel, bei drei Tausendstel. Kürze den Bruch danach vollständig.','0,125 = '+F(125,1000)+' = '+F(1,8)+trioExample('1/8','0,125','12,5 %'),'Bei Prozentangaben teilst du zuerst durch 100: 12,5 : 100 = 0,125.')
+card(['k'],'Bruch → Prozent: Teilen und runden','Teile den Zähler durch den Nenner. Geht die Division immer weiter, rechne bis zur fünften Nachkommastelle und runde auf vier Nachkommastellen. Verschiebe dann das Komma zwei Stellen nach rechts und ergänze das Prozentzeichen.',F(3,7)+' = 3 : 7 = 0,428571… ≈ 0,4286<br>0,4286 = 42,86 %'+trioExample('3/7','≈ 0,4286','≈ 42,86 %'),'Die gerundete Prozentzahl hat zwei Nachkommastellen. Verwende das Rundungszeichen ≈.'),
+card(['k'],'Von der Dezimalzahl zum Bruch','Die Anzahl der Nachkommastellen verrät dir den Nenner.','<table class="decimalPlaceTable"><thead><tr><th>Nachkommastellen</th><th>Dezimalzahl</th><th>Bruch</th></tr></thead><tbody><tr><td>1</td><td>0,3</td><td>'+F(3,10)+'</td></tr><tr><td>2</td><td>0,32</td><td>'+F(32,100)+'</td></tr><tr><td>3</td><td>0,125</td><td>'+F(125,1000)+'</td></tr></tbody></table><p class="decimalPlaceInstruction"><strong>Kürze</strong> anschließend den Bruch vollständig.</p>'+F(125,1000)+' = '+F('125 : 125','1000 : 125')+' = '+F(1,8),'Eine Nachkommastelle bedeutet Zehntel, zwei bedeuten Hundertstel und drei bedeuten Tausendstel.')
 ]},
 percent:{title:'Grundwert, Prozentwert und Prozentsatz',cards:[
 card(['all'],'Die Ausgangssituation','Eine Klasse hat 20 Schüler. 5 davon fahren mit dem Bus. Das sind 25 %.','20 Schüler insgesamt<br>5 Busfahrer · 25 %','Wir lernen jetzt drei Größen kennen.'),
@@ -171,11 +173,11 @@ if(dir==='fp'||dir==='fd'){
 let exact=Math.abs(v*10000-Math.round(v*10000))<1e-8;
 let toPercent=dir==='fp';
 let rounded=level===3&&!exact;
-let target=rounded?(toPercent?round(v,2)*100:round(v,2)):(toPercent?p:dec);
+let target=rounded?(toPercent?round(v,4)*100:round(v,4)):(toPercent?p:dec);
 target=round(target,8);
 let method=d===100?'Der Nenner ist 100. Lies den Zähler ab.':100%d===0?'Erweitere mit '+100/d+' auf den Nenner 100.':100%r[1]===0?'Kürze zuerst zu '+red+' und erweitere auf 100.':'Teile Zähler durch Nenner.';
-let solution=toPercent?rounded?fr+' = '+n+' : '+d+' ≈ '+fmt(round(v,2))+' = '+fmt(target)+' % (Dezimalbruch zuerst gerundet).':fr+' = '+fmt(dec)+' = '+fmt(target)+' %. '+method:fr+' = '+n+' : '+d+(rounded?' ≈ ':' = ')+fmt(target)+'.';
-q=question('Wandle '+fr+' in '+(toPercent?'Prozent':'einen Dezimalbruch')+' um.'+(rounded?' Runde den Dezimalbruch zuerst auf zwei Nachkommastellen.':''),target,solution,toPercent?method:'Zähler : Nenner.',{unit:toPercent?' %':'',support:toPercent?method:'Rechne '+n+' : '+d+'.'});
+let solution=toPercent?rounded?fr+' = '+n+' : '+d+' ≈ '+fmt(round(v,4))+' = '+fmt(target)+' % (Dezimalbruch zuerst gerundet).':fr+' = '+fmt(dec)+' = '+fmt(target)+' %. '+method:fr+' = '+n+' : '+d+(rounded?' ≈ ':' = ')+fmt(target)+'.';
+q=question('Wandle '+fr+' in '+(toPercent?'Prozent':'einen Dezimalbruch')+' um.'+(rounded?' Runde den Dezimalbruch zuerst auf vier Nachkommastellen.':''),target,solution,toPercent?method:'Zähler : Nenner.',{unit:toPercent?' %':'',support:toPercent?method:'Rechne '+n+' : '+d+'.'});
 }else{
 // All denominators here yield terminating decimals.
 if(dir==='dp'){q=question('Wandle '+fmt(dec)+' in Prozent um.',p,fmt(dec)+' · 100 = '+fmt(p)+'; also '+fmt(p)+' %.','Komma zwei Stellen nach rechts.',{unit:' %',support:'Multipliziere mit 100.'});}
@@ -251,7 +253,7 @@ percent:[
 function externalLink(url,label){let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';a.textContent=label;return a}
 function clearVideo(){let slot=$('videoSlot');slot.replaceChildren();slot.hidden=true}
 function renderLessonVideos(){clearVideo();let slot=$('videoSlot');$('videoLessonTitle').textContent=topic==='convert'&&cases[convertCase]?cases[convertCase].title:chapters[topic].title;
-let seen=new Set();for(let c of lessonCards){let entry=videoCatalog[c.title];if(!entry||seen.has(entry[1]))continue;seen.add(entry[1]);let [title,id]=entry;
+let seen=new Set();let entries=topic==='convert'&&convertCase==='k'?[['Schriftliches Dividieren mit Kommazahlen','QpP7InGNX98'],['Bruch in Kommazahl umwandeln','jimlv04pCPg'],['Brüche in Prozente umwandeln','AWGb9rOJeP0'],['Kommazahl in Bruch umwandeln','9x21-I_JEsk']]:lessonCards.map(c=>videoCatalog[c.title]);for(let entry of entries){if(!entry||seen.has(entry[1]))continue;seen.add(entry[1]);let [title,id]=entry;
 let item=document.createElement('div');item.className='resource';let h=document.createElement('h3');h.textContent=title;item.append(h,externalLink('https://www.youtube.com/watch?v='+id,'Video ansehen (YouTube) ↗'));slot.append(item);}
 let note=document.createElement('p');note.className='muted';note.textContent='Externe Links öffnen sich in einem neuen Tab. Nutze nur die von deiner Lehrkraft freigegebenen Angebote.';slot.append(note);slot.hidden=false;}
 function renderResources(){let list=$('resourceList');list.replaceChildren();$('resourceTopic').textContent=chapters[topic].title;
@@ -261,7 +263,7 @@ let ul=document.createElement('ol');ul.className='compactResources';for(let i of
 const views=['home','subjects','mathTopics','percentChapters','chapterMenu','caseMenu','directionMenu','lesson','guide','lessonDone','starterDone','settings','quiz','result','resources'];
 let currentView='home', lessonIndex=0, lessonCards=[], starter=false, starterTasks=[], starterIndex=0;
 const directionNames={fp:'Bruch → Prozent',fd:'Bruch → Dezimalbruch',dp:'Dezimalbruch → Prozent',pd:'Prozent → Dezimalbruch',pf:'Prozent → Bruch',df:'Dezimalbruch → Bruch'};
-const cases={h:{title:'Nenner ist 100',desc:'Hundertstelbrüche',example:'37/100 = 0,37 = 37 %'},t:{title:'Nenner ist ein Teiler von 100',desc:'Erweitern und gegebenenfalls kürzen',example:'9/20 = 0,45 = 45 %'},k:{title:'Nenner ist kein Teiler von 100',desc:'Dividieren und gegebenenfalls runden',example:'3/7 ≈ 0,43 = 43 %'}};
+const cases={h:{title:'Nenner ist 100',desc:'Hundertstelbrüche',example:'37/100 = 0,37 = 37 %'},t:{title:'Nenner ist ein Teiler von 100',desc:'Erweitern und gegebenenfalls kürzen',example:'9/20 = 0,45 = 45 %'},k:{title:'Nenner ist kein Teiler von 100',desc:'Dividieren und gegebenenfalls runden',example:'3/7 ≈ 0,4286 = 42,86 %'}};
 let convertCase='mix';
 const splitLevel=()=>topic==='convert'&&level<=1&&Object.hasOwn(cases,convertCase);
 const exerciseTitle=()=>splitLevel()?cases[convertCase].title:chapters[topic].title;
@@ -319,9 +321,9 @@ function buttons(container,opts,unit,callback){$(container).replaceChildren();op
 const bs=(q,a,help,line,opts={})=>({q,a,help,line,done:opts.done,unit:opts.unit||'',choices:opts.choices,quiet:!!opts.quiet,boardGroup:opts.boardGroup,boardNote:opts.boardNote,boardNoteTitle:opts.boardNoteTitle,explain:opts.done||line.replace('@',display(a,opts.unit||''))});
 const task=(intro,steps)=>({intro,steps});
 const trioLabels=['Bruch','Dezimalzahl','Prozent'];
-function trioRow(n,d,c,given=0){let r=reduce(n,d),den=r[1],v=den;while(v%2===0)v/=2;while(v%5===0)v/=5;let approx=v!==1,dec=approx?round(n/d,2):round(n/d,8),pct=round(dec*100,8);return {n,d,c,given:approx?0:given,approx,values:[n+'/'+d,dec,pct],full:n+'/'+d+(approx?' ≈ ':' = ')+fmt(dec)+' = '+fmt(pct)+' %'}}
+function trioRow(n,d,c,given=0){let r=reduce(n,d),den=r[1],v=den;while(v%2===0)v/=2;while(v%5===0)v/=5;let approx=v!==1,dec=approx?round(n/d,4):round(n/d,8),pct=round(dec*100,8);return {n,d,c,given:approx?0:given,approx,values:[n+'/'+d,dec,pct],full:n+'/'+d+(approx?' ≈ ':' = ')+fmt(dec)+' = '+fmt(pct)+' %'}}
 function trioValue(row,f){return display(row.values[f],f===2?' %':'')}
-function trioTaskText(row){return 'Ergänze die fehlenden Schreibweisen.'+(row.approx?' Runde die Dezimalzahl auf zwei Nachkommastellen. Berechne die Prozentzahl aus der gerundeten Dezimalzahl.':row.given!==0?(row.c==='h'?' Schreibe den Bruch mit Nenner 100.':' Kürze den Bruch vollständig.'):'')}
+function trioTaskText(row){return 'Ergänze die fehlenden Schreibweisen.'+(row.approx?' Runde die Dezimalzahl auf vier Nachkommastellen. Berechne daraus die Prozentzahl (zwei Nachkommastellen).':row.given!==0?(row.c==='h'?' Schreibe den Bruch mit Nenner 100.':' Kürze den Bruch vollständig.'):'')}
 function drawTrio(id,row,vals,active=-1,answerNode=null){let box=$(id);box.hidden=!row;box.replaceChildren();if(!row)return;for(let f=0;f<3;f++){let cell=document.createElement('div');cell.className='trioCell'+(f===active?' active':f===row.given?' given':vals[f]!=null?' solved':'');let label=document.createElement('span');label.className='trioLabel';label.textContent=trioLabels[f];cell.append(label);if(f===active&&answerNode){if(row.approx&&f!==0){let sign=document.createElement('span');sign.textContent='≈';cell.append(sign)}cell.append(answerNode);}else{let v=document.createElement('div');v.className='trioValue';let value=vals[f];mathText(v,value==null?'?':(row.approx&&f!==0?'≈ ':'')+value);cell.append(v)}box.append(cell)}}
 function starterTrio(c){let out=[];
 function add(n,d,given=0,less=false){let row=trioRow(n,d,c,given),steps=[],frac=n+'/'+d,dec=row.values[1],pct=row.values[2],r=reduce(n,d),hund=Math.round(n/d*100);
@@ -332,7 +334,7 @@ else if(c==='t'){
 if(d!==r[1]&&100%d!==0){let g=d/r[1];let eq=frac+' = [['+n+' : '+g+'|'+d+' : '+g+']] = ';addStep('Kürze den Zähler.',r[0],'Teile die obere Zahl '+n+' durch '+g+'.',eq+'[[@|?]]',{boardGroup:'reduceForward',boardNoteTitle:'Zuerst kürzen',boardNote:'Den Nenner '+d+' können wir nicht direkt auf 100 erweitern. Manchmal hilft das Kürzen.',done:eq+'[['+r[0]+'|?]]'});addStep('Kürze den Nenner.',r[1],'Teile auch die untere Zahl '+d+' durch '+g+'.',eq+'[['+r[0]+'|@]]',{boardGroup:'reduceForward',boardNoteTitle:'Zuerst kürzen',boardNote:'Den Nenner '+d+' können wir nicht direkt auf 100 erweitern. Manchmal hilft das Kürzen.',done:eq+r[0]+'/'+r[1]});}
 let use=100%d===0?[n,d]:r,k2=100/use[1],start=use.join('/')+' = ',expanded=start+'[['+use[0]+' · '+k2+'|'+use[1]+' · '+k2+']] = ';addStep('Bestimme die Zahl, mit der du erweitern musst.',k2,'Mit welcher Zahl musst du die '+use[1]+' multiplizieren, damit du 100 erhältst?',start+'[['+use[0]+' · ?|'+use[1]+' · @]] = [[?|100]]',{boardGroup:'expand',quiet:less,boardNote:100%d!==0?'Der neue Nenner '+use[1]+' ist ein Teiler von 100. Deshalb können wir den Bruch auf den Nenner 100 erweitern.':null,done:expanded+'[[?|100]]'});addStep('Berechne den neuen Zähler.',hund,'Multipliziere auch den Zähler '+use[0]+' mit '+k2+'.',expanded+'[[@|100]]',{boardGroup:'expand',boardNote:100%d!==0?'Der neue Nenner '+use[1]+' ist ein Teiler von 100. Deshalb können wir den Bruch auf den Nenner 100 erweitern.':null,done:expanded+hund+'/100'});addStep('Schreibe als Dezimalzahl.',dec,'Schreibe '+hund+' Hundertstel als Dezimalzahl.',hund+'/100 = @',{quiet:less},1);addStep('Schreibe als Prozentzahl.',pct,'Lies den Zähler des Hundertstelbruchs ab.',hund+'/100 = @',{unit:' %',quiet:less},2);
 }else{
-addStep('Teile Zähler durch Nenner.',dec,row.approx?'Teile '+n+' durch '+d+'. Runde auf zwei Nachkommastellen.':'Teile '+n+' durch '+d+'. Das Ergebnis ist endlich.',n+' : '+d+(row.approx?' ≈ @':' = @'),{quiet:less},1);addStep('Schreibe als Prozentzahl.',pct,'Multipliziere die Dezimalzahl mit 100. Verschiebe das Komma zwei Stellen nach rechts.',fmt(dec)+' = @',{unit:' %',quiet:less,done:row.full},2);}
+addStep('Teile Zähler durch Nenner.',dec,row.approx?'Teile '+n+' durch '+d+'. Rechne bis zur fünften Nachkommastelle und runde auf vier Nachkommastellen.':'Teile '+n+' durch '+d+'. Das Ergebnis ist endlich.',n+' : '+d+(row.approx?' ≈ @':' = @'),{quiet:less},1);addStep('Schreibe als Prozentzahl.',pct,'Multipliziere die Dezimalzahl mit 100. Verschiebe das Komma zwei Stellen nach rechts.',fmt(dec)+' = @',{unit:' %',quiet:less,done:row.full},2);}
 }else{
 let other=given===1?2:1,ans=row.values[other];addStep(other===2?'Schreibe als Prozentzahl.':'Schreibe als Dezimalzahl.',ans,other===2?'Multipliziere mit 100. Das Komma wandert zwei Stellen nach rechts.':'Teile die Prozentzahl durch 100. Das Komma wandert zwei Stellen nach links.',trioValue(row,given)+' = @',{unit:other===2?' %':'',quiet:less},other);
 let digits=String(dec).split('.')[1]?.length||0,den=c==='h'||c==='t'?100:10**digits,num=Math.round(dec*den),target=c==='h'?[num,den]:reduce(num,den),g=den/target[1];
@@ -362,9 +364,9 @@ let a=rand(2,5);out.push(extend(a,10,100,true),extend(a+3,10,100,true,true));
 let b=rand(1,2);out.push(extend(b,4,100,true),extend(b+1,4,100,true,true));
 let c=rand(1,2);out.push(extend(c,5,10,false),extend(c+2,5,10,false,true));
 // Nicht auf 100 erweiterbare Brüche: erst teilen, dann runden, dann Prozentzahl.
-out.push(task('Wandle 1/3 in Prozent um. Runde den Dezimalbruch auf zwei Nachkommastellen.',[
-bs('Teile Zähler durch Nenner.',0.33,'1 : 3 ergibt 0,333… . Runde auf zwei Nachkommastellen: 0,33.','1 : 3 ≈ @',{done:'1/3 ≈ 0,33'}),
-bs('Schreibe als Prozentzahl.',33,'Schiebe das Komma zwei Stellen nach rechts.','0,33 = @',{unit:' %',done:'1/3 ≈ 0,33 = 33 %'})]));
+out.push(task('Wandle 1/3 in Prozent um. Runde den Dezimalbruch auf vier Nachkommastellen.',[
+bs('Teile Zähler durch Nenner.',0.3333,'1 : 3 ergibt 0,333… . Runde auf vier Nachkommastellen: 0,3333.','1 : 3 ≈ @',{done:'1/3 ≈ 0,3333'}),
+bs('Schreibe als Prozentzahl.',33.33,'Schiebe das Komma zwei Stellen nach rechts.','0,3333 = @',{unit:' %',done:'1/3 ≈ 0,3333 = 33,33 %'})]));
 function toPercent(n,less){let d=fmt(n/10);return task('Wandle '+d+' in Prozent um.',[
 ...(!less?[bs('Ergänze die Null und verschiebe das Komma.',n*10,'Schreibe '+d+'0. Schiebe das Komma zwei Stellen nach rechts.',d+' · 100 = @')]:[]),
 bs('Schreibe als Prozentzahl.',n*10,less?'Multipliziere mit 100. Ergänze bei Bedarf rechts eine Null.':'Schreibe die berechnete Zahl mit Prozentzeichen.',d+' = @',{unit:' %',quiet:less})]);}
@@ -521,12 +523,13 @@ function renderQuizTrio(after=false){let q=questions[index];restoreQuizNumeric()
 function makeTest(t){if(t==='convert')return shuffle(Array.from({length:12},(_,i)=>makeConvert(i<6?1:2,i,'mix')));return shuffle([...Array.from({length:3},(_,i)=>makePercent(1,i)),...Array.from({length:6},(_,i)=>makePercent(2,i)),...Array.from({length:3},(_,i)=>makePercent(3,i))]);}
 function start(reuse){if(level===0){startStarter();return}direction='mix';mode=level===3&&!Array.isArray(reuse)?'test':'practice';questions=Array.isArray(reuse)?reuse:topic==='convert'?trioQuestions(makeTrioRows(convertCase,level===1?9:12,level!==1)):level===3?makeTest(topic):shuffle(Array.from({length:9},(_,i)=>makePercent(level,i)));index=0;answers=[];show('quiz');render()}
 function taskStartAt(i){while(i>0&&questions[i].row&&questions[i-1].row===questions[i].row)i--;return i}
+function divisionPreview(n,d,digits){let whole=Math.floor(n/d),rest=n%d,decimal='';for(let i=0;i<digits;i++){rest*=10;decimal+=Math.floor(rest/d);rest%=d}return whole+','+decimal}
 function trioSolutionSteps(row){let steps=[],n=row.n,d=row.d,dec=fmt(row.values[1]),pct=fmt(row.values[2]),f=row.values[0],hund=Math.round(row.values[1]*100);
 const add=(label,line)=>steps.push({label,line});
 if(row.given===0){
  if(row.c==='h'){add('Lies die Hundertstel als Dezimalzahl ab.',f+' = '+dec);add('Lies den Zähler als Prozentzahl ab.',f+' = '+pct+' %')}
  else if(row.c==='t'){let a=n,b=d;if(100%b!==0){let g=gcd(a,b);add('Kürze zuerst mit '+g+'.',a+'/'+b+' = [['+a+' : '+g+'|'+b+' : '+g+']] = '+a/g+'/'+b/g);a/=g;b/=g}let k=100/b;add('Erweitere mit '+k+' auf den Nenner 100.',a+'/'+b+' = [['+a+' · '+k+'|'+b+' · '+k+']] = '+hund+'/100');add('Lies Dezimalzahl und Prozentzahl ab.',hund+'/100 = '+dec+' = '+pct+' %')}
- else{add('Teile Zähler durch Nenner.',f+' = '+n+' : '+d+(row.approx?' ≈ ':' = ')+dec);if(row.approx)add('Runde auf zwei Nachkommastellen.',n+' : '+d+' ≈ '+dec);add('Multipliziere die Dezimalzahl mit 100 und ergänze das Prozentzeichen.',dec+' · 100 = '+pct+'; '+dec+' = '+pct+' %')}
+ else{add('Teile Zähler durch Nenner.',f+' = '+n+' : '+d+(row.approx?' ≈ ':' = ')+dec);if(row.approx)add('Runde auf vier Nachkommastellen.',n+' : '+d+' = '+divisionPreview(n,d,5)+'… ≈ '+dec);add('Multipliziere die Dezimalzahl mit 100 und ergänze das Prozentzeichen.',dec+' · 100 = '+pct+'; '+dec+' = '+pct+' %')}
 }else{
  if(row.given===2)add('Teile die Prozentzahl durch 100.',pct+' : 100 = '+dec+'; '+pct+' % = '+dec);
  else add('Wandle die Dezimalzahl in Prozent um.',dec+' · 100 = '+pct+'; '+dec+' = '+pct+' %');
