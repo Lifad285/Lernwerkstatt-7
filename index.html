@@ -43,8 +43,10 @@ header{background:#46634e;color:#ffffff;border-bottom:1px solid #46634e}header p
 
 .guideFractionPart{gap:4px;white-space:nowrap;flex-wrap:nowrap}.boardRow .guideFraction #guideInput{width:clamp(48px,8vw,82px);min-width:0}.boardRow .guideFraction{margin:4px .2em;min-width:2.4em}.boardRow .guideFractionPart{padding:3px 4px}.boardRow{overflow-wrap:normal}
 @media(max-width:480px){.boardRow .guideFraction{font-size:.92em;margin:3px .1em}.boardRow .guideFractionPart{gap:2px;padding:3px 2px}.boardRow .guideFraction #guideInput{width:48px;padding:3px}}
+
+.currentTopicButton{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#46634e;color:#fff;border:1px solid #46634e;padding:18px 20px;margin:0 0 24px;border-radius:12px}.currentTopicButton:hover{background:#374f3d;color:#fff}.currentTopicButton strong{display:block;font-size:1.2rem}.currentTopicButton small{display:block;font-weight:400;color:#eff4ed;margin-top:3px}.currentTopicArrow{font-size:1.8rem;line-height:1}.currentTopicButton:focus-visible{outline:3px solid #66866c;outline-offset:3px}
 </style></head><body><header><h1>Lernwerkstatt</h1><p>Selbstständig üben · Schritt für Schritt</p></header><main><nav id="breadcrumb" class="breadcrumb" aria-label="Navigationspfad"></nav>
-<section id="home"><h2>Wähle deine Jahrgangsstufe</h2><button class="navtile" data-view="subjects"><strong>7. Klasse</strong><small>Zu den Fächern →</small></button></section>
+<section id="home"><button type="button" class="currentTopicButton" id="currentTopicButton"><span><strong>Zum aktuellen Thema</strong><small id="currentTopicSubtitle"></small></span><span class="currentTopicArrow" aria-hidden="true">›</span></button><h2>Wähle deine Jahrgangsstufe</h2><button class="navtile" data-view="subjects"><strong>7. Klasse</strong><small>Zu den Fächern →</small></button></section>
 <section id="subjects" hidden><button class="navback" data-view="home">← Jahrgangsstufen</button><h2>7. Klasse</h2><p class="muted">Wähle ein Fach.</p><button class="navtile" data-view="mathTopics"><strong>Mathematik</strong><small>Zu den Themen →</small></button></section>
 <section id="mathTopics" hidden><button class="navback" data-view="subjects">← Fächer</button><h2>Mathematik</h2><p class="muted">Wähle ein Thema.</p><button class="navtile" data-view="percentChapters"><strong>Prozentrechnung</strong><small>Zu den Kapiteln →</small></button></section>
 <section id="percentChapters" hidden><button class="navback" data-view="mathTopics">← Mathematik</button><h2>Prozentrechnung</h2><p class="muted">Wähle ein Kapitel. Du kannst jederzeit wiederholen.</p><button class="topic math" data-topic="convert"><strong>1 · Bruch – Dezimalzahl – Prozent</strong><small>Die drei Schreibweisen umwandeln</small></button></section>
@@ -252,6 +254,10 @@ function renderBreadcrumb(id){
 function show(id){clearAnswerSignal();if(!views.includes(id))throw Error('Unbekannte Ansicht');if(id!=='lessonDone')clearVideo();views.forEach(x=>$(x).hidden=x!==id);currentView=id;if(id==='chapterMenu')renderCaseTiles();if(id==='resources')renderResources();if(id==='directionMenu')renderDirectionMenu();if(id==='starterDone'){$('starterOther').hidden=!splitLevel();$('starterDoneTitle').textContent=hasDirectionTitle()?exerciseTitle()+' – geschafft!':'Geschafft!'}if(id==='result')$('resultOther').hidden=!splitLevel();if(id==='lessonDone')renderLessonVideos();if(id==='lesson'&&lessonCards.length)renderLesson();renderBreadcrumb(id);window.scrollTo(0,0)}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>navigate(b.dataset.view));
 function openChapter(t){topic=t;convertCase='mix';$('chapterTitle').textContent=chapters[t].title;direction='mix';$('direction').value='mix';show('chapterMenu')}
+// Aktuelles Unterrichtsthema: Ziel und Untertitel hier zentral aktualisieren.
+const currentTopicConfig={chapter:'convert',subtitle:'7. Klasse · Mathematik · Bruch – Dezimalzahl – Prozent'};
+$('currentTopicSubtitle').textContent=currentTopicConfig.subtitle;
+$('currentTopicButton').onclick=()=>openChapter(currentTopicConfig.chapter);
 document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>openChapter(b.dataset.topic));
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>navigate('percentChapters'));
 document.querySelectorAll('[data-chapter]').forEach(b=>b.onclick=()=>navigate(topic==='convert'&&Object.hasOwn(cases,convertCase)&&['lesson','lessonDone','starterDone','result'].includes(currentView)?'caseMenu':'chapterMenu'));
